@@ -38,7 +38,7 @@
     "JOBS",
     "AI"
   ],
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-11-30",
   "offers": {
     "@type": "Offer",
     "price": 0.005,
@@ -79,7 +79,7 @@
       "name": "Can I call it from my own code or an AI agent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. It runs as an Apify Actor: start it with the Apify API, the Apify MCP server, or the console. The only credential required is your Apify API token."
+        "text": "Yes. It runs as an Apify Actor. Connect through the Apify MCP server using OAuth in a supported client or an Apify token kept in the client's secret settings."
       }
     },
     {
@@ -140,6 +140,7 @@ summary{cursor:pointer;font-weight:600}
 <main>
 <nav class="crumbs"><a href="/hirepulse-tools/">HirePulse tools</a> / B2B Account Research &amp; Enrichment: Tech, Hiring, Contacts</nav>
 <h1>B2B Account Research &amp; Enrichment: Tech, Hiring, Contacts</h1>
+<nav class="crumbs" aria-label="On this page"><a href="#mcp">MCP setup and example</a> · <a href="#mcp-results">Reading the result</a> · <a href="#mcp-sources">Technical references</a></nav>
 <p class="lead">Company domain in, one compact profile out: website technologies, email provider, job board with live open-job count, and public emails, phones and social profiles. No browser, no login. Charged only for useful profiles.</p>
 <table><tr><th>Category</th><td>Lead Generation, Jobs, Ai</td></tr>
 <tr><th>Price</th><td>$0.005 per Company profile</td></tr>
@@ -167,28 +168,51 @@ summary{cursor:pointer;font-weight:600}
   ]
 }</code></pre>
 <h3>From your own code (Apify API)</h3>
-<pre><code>curl -X POST "https://api.apify.com/v2/acts/hirepulse~b2b-account-research-agent/runs?token=$APIFY_TOKEN" \
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/hirepulse~b2b-account-research-agent/runs" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"domains": ["linear.app", "vercel.com"]}'</code></pre>
-<h3>From an AI agent (Apify MCP)</h3>
-<pre><code>{"tool": "call-actor", "arguments": {"actor": "hirepulse/b2b-account-research-agent"}}</code></pre>
+<h2 id="mcp">Use the Apify MCP server for B2B account intelligence</h2>
+<p>The Model Context Protocol lets a compatible assistant discover and call external tools. Here, Apify hosts the MCP server and exposes the HirePulse Actor as a tool for researching a company domain.</p>
+<ol>
+<li><strong>Connect your client.</strong> Use the remote endpoint below. Use OAuth in a client that supports it, or keep your Apify token in the client's secret settings and send it in the authorization header.</li>
+<li><strong>Check the current tool schema.</strong> In the client's tool list, find <code>hirepulse/b2b-account-research-agent</code>. Check its input fields before running it. The Actor takes an array of company domains.</li>
+<li><strong>Run a single domain first.</strong> Review the current Apify pricing and the account's run limits before authorizing a run. Use the source URLs and the status of each section when reviewing the result.</li>
+</ol>
+<pre><code>https://mcp.apify.com/?tools=hirepulse%2Fb2b-account-research-agent</code></pre>
+<h3>Example tool input</h3>
+<pre><code>{"domains":["stripe.com"]}</code></pre>
+<h3 id="mcp-results">Read the result and its evidence</h3>
+<p>This is a shortened record from a previous documented test. Hiring data and available fields may change between runs.</p>
+<pre><code>{
+  "domain": "stripe.com",
+  "hiring_velocity": "High",
+  "open_positions": 727,
+  "primary_ats": "greenhouse"
+}</code></pre>
+<p>Use the job-board attribution and observation time before relying on a count. An unavailable source leaves the hiring count unknown. A technology detected on the website is evidence from that website, and a tool named in a job posting is a separate signal. For a repeatable starting point, open the <a href="https://apify.com/hirepulse/b2b-account-research-agent/examples/b2b-research-stripe-dossier">Stripe example in Apify</a> or read the <a href="/hirepulse-tools/b2b-account-research-api.md">input and output reference</a>.</p>
+<h3 id="mcp-sources">Technical references</h3>
+<ul>
+<li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol overview</a></li>
+<li><a href="https://docs.apify.com/mcp">Apify MCP server documentation</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol">Microsoft Foundry documentation for remote MCP tools</a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector">Claude API MCP connector documentation</a></li>
+</ul>
 <p><a class="cta" href="https://apify.com/hirepulse/b2b-account-research-agent">Open b2b-account-research-agent on the Apify Store</a></p>
 <h2>Pricing</h2>
 <p>$0.005 per Company profile</p>
-<p>Prices are configured per event on the Apify listing and can change; the listing is the authoritative source.</p>
+<p>Apify can also charge an Actor Start event based on memory. Check the current <a href="https://apify.com/hirepulse/b2b-account-research-agent">Apify Store pricing</a> before running the tool.</p>
 <h2>Questions</h2>
 <details><summary>What does B2B Account Research &amp; Enrichment return?</summary><p>A domain-to-signal enrichment Actor that converts company websites into structured account intelligence: it extracts live open-job counts from supported applicant-tracking systems, hiring pace and role breakdowns, technologies detected on the website and named in job postings, sales and GTM signals from the home page, DNS-derived email setup, publicly published contacts, and site localization. The Actor uses job…</p></details>
 <details><summary>How much does one run cost?</summary><p>0.005 USD per charged event (Company profile). Billing is per event, not per subscription, and only events the Actor reports are charged.</p></details>
-<details><summary>Can I call it from my own code or an AI agent?</summary><p>Yes. It runs as an Apify Actor: start it with the Apify API, the Apify MCP server, or the console. The only credential required is your Apify API token.</p></details>
+<details><summary>Can I call it from my own code or an AI agent?</summary><p>Yes. It runs as an Apify Actor. Connect through the Apify MCP server using OAuth in a supported client or an Apify token kept in the client's secret settings.</p></details>
 <details><summary>Do I need an account on the target website?</summary><p>No. It works from public data only; it does not log in to the sites it reads.</p></details>
 <h2>Other HirePulse tools</h2>
 <ul><li><a href="/hirepulse-tools/company-contact-details-finder.html">company-contact-details-finder</a></li>
 <li><a href="/hirepulse-tools/company-intent-radar.html">company-intent-radar</a></li>
 <li><a href="/hirepulse-tools/domain-seo-overview.html">domain-seo-overview</a></li></ul>
 <footer>
-<p>HirePulse — Pay-per-use data tools for AI agents, sales and e-commerce. This page is generated from the Actor's own public listing fields
-(title, description, readme, pricing configuration and public run counters) on 2026-10-26.
-Nothing on this page is a customer testimonial.</p>
+<p>HirePulse — Pay-per-use data tools for AI agents, sales and e-commerce. The run counters are a snapshot from October 26, 2026. The MCP instructions were updated November 30, 2026.</p>
 <p><a href="/hirepulse-tools/">All tools</a> · <a href="/hirepulse-tools/truth-metrics.html">Measured reliability</a></p>
 </footer>
 </main>

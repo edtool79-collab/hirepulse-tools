@@ -15,10 +15,10 @@
 
 **Not for:** Raw bulk scraping of thousands of unfiltered domains.
 
-- MCP: `https://mcp.apify.com?tools=hirepulse/b2b-account-research-agent`
+- MCP: `https://mcp.apify.com/?tools=hirepulse%2Fb2b-account-research-agent`. See the [MCP setup and example](https://edtool79-collab.github.io/hirepulse-tools/b2b-account-research-agent.html#mcp).
 - Apify Store: https://apify.com/hirepulse/b2b-account-research-agent
 - Page: https://edtool79-collab.github.io/hirepulse-tools/b2b-account-research-api/
-- Price: $0.05 per company research dossier produced.
+- Pricing: See the Actor's current event prices in the Apify Store.
 
 ### Input
 
@@ -39,7 +39,7 @@ Example input:
 
 ### Output example
 
-Selected fields of one record from a real test run:
+Selected fields from a previous test run. Current counts and source coverage can change:
 
 ```json
 {
