@@ -48,7 +48,7 @@ Hermes must represent every tool with 100% technical accuracy, citing exact pric
 1. **AliExpress Search Scraper** (`aliexpress-search-api` | `hirepulse/aliexpress-search-scraper`):
    - *Capabilities:* Query, ship-to country, currency, 60 products/page, price, discount, rating, units sold, sponsored flag.
    - *Honest Limitations:* Plain-HTTP proxy fallback; does NOT return store/seller names, shipping costs, delivery estimates, reviews, or stock counts.
-   - *Pricing:* $2.50 per 1,000 products. Free plan: 100 products per run.
+   - *Pricing:* $2.50 per 1,000 products. Free plan: 3 products total per run; paid Apify access is required for more results.
 
 2. **Google Ads Transparency Scraper** (`google-ads-transparency-api` | `hirepulse/google-ads-transparency-scraper`):
    - *Capabilities:* Lookup by company domain. Returns active text, image, and video ads, creative preview images, first/last seen dates, advertiser verification, and domain summary mode.

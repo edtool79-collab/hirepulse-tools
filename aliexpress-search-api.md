@@ -29,7 +29,7 @@ Very low prices such as 1.09 USD can be promotional prices for new visitors. Che
 ## Export to Excel or CSV without code
 
 1. Open https://apify.com/hirepulse/aliexpress-search-scraper, click "Try for free" and sign in (free Apify account, no credit card required).
-2. In the Input tab, type your search (for example "wireless earbuds"), then click Start. The free Apify plan returns up to 100 products per run.
+2. In the Input tab, type your search (for example "wireless earbuds"), then click Start. The free Apify plan returns up to 3 products total per run; paid Apify access is required for more results.
 3. Open the Output tab, click Export and choose Excel or CSV.
 
 Profit calculator with real sample prices: https://edtool79-collab.github.io/hirepulse-tools/dropshipping-profit-calculator/
@@ -43,7 +43,7 @@ Profit calculator with real sample prices: https://edtool79-collab.github.io/hir
 - MCP: `https://mcp.apify.com?tools=hirepulse/aliexpress-search-scraper`
 - Apify Store: https://apify.com/hirepulse/aliexpress-search-scraper
 - Page: https://edtool79-collab.github.io/hirepulse-tools/aliexpress-search-api/
-- Price: $2.50 per 1,000 products. Free Apify plan: 100 products per run.
+- Price: $2.50 per 1,000 products. Free Apify plan: 3 products total per run; paid Apify access is required for more results.
 
 ### Input
 
